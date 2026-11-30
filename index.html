@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #fff;
+  }
+  #pantalla {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  #icono {
+    font-size: 120px;
+    line-height: 1;
+  }
+  #texto {
+    font-size: 28px;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div id="pantalla">
+  <div id="icono">&#9654;</div>
+  <div id="texto">Toca para escuchar</div>
+</div>
+
+<audio id="audio" src="audio1.mp3" preload="auto"></audio>
+
+<script>
+  const audio = document.getElementById("audio");
+  const pantalla = document.getElementById("pantalla");
+  const icono = document.getElementById("icono");
+  const texto = document.getElementById("texto");
+
+  function mostrarReproduciendo() {
+    icono.innerHTML = "&#10074;&#10074;";
+    texto.textContent = "Reproduciendo...";
+  }
+
+  function mostrarPausa() {
+    icono.innerHTML = "&#9654;";
+    texto.textContent = "Toca para escuchar";
+  }
+
+  // Intenta reproducir solo al abrir la página
+  audio.play().then(mostrarReproduciendo).catch(mostrarPausa);
+
+  // Si el navegador lo bloquea, un toque en cualquier parte lo reproduce o pausa
+  pantalla.addEventListener("click", function () {
+    if (audio.paused) {
+      audio.play().then(mostrarReproduciendo);
+    } else {
+      audio.pause();
+      mostrarPausa();
+    }
+  });
+
+  audio.addEventListener("ended", mostrarPausa);
+</script>
+</body>
+</html>

@@ -49,7 +49,7 @@
   const texto = document.getElementById("texto");
 
   function mostrarReproduciendo() {
-    icono.innerHTML = "&#10074;&#10074;";
+    icono.innerHTML = "&#128266;";
     texto.textContent = "Reproduciendo...";
   }
 
@@ -61,13 +61,10 @@
   // Intenta reproducir solo al abrir la página
   audio.play().then(mostrarReproduciendo).catch(mostrarPausa);
 
-  // Si el navegador lo bloquea, un toque en cualquier parte lo reproduce o pausa
+  // Un toque lo reproduce; mientras suena, los toques no hacen nada
   pantalla.addEventListener("click", function () {
     if (audio.paused) {
       audio.play().then(mostrarReproduciendo);
-    } else {
-      audio.pause();
-      mostrarPausa();
     }
   });
 
